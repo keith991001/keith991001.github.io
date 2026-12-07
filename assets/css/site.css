@@ -1296,6 +1296,9 @@ img.emoji {
 .entry-logo:not([src*="utokyo"]) {
   padding: 8px;
 }
+.entry-logo.entry-logo--wordmark {
+  padding-inline: 0;
+}
 .entry-body {
   flex: 1;
   min-width: 0;

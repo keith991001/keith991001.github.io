@@ -36,7 +36,7 @@ permalink: /experiences/
 <h2>Work</h2>
 
 <div class="entry">
-  <span class="entry-logo" aria-hidden="true"></span>
+  <img class="entry-logo entry-logo--wordmark" src="{{ '/assets/images/logos/hitachi.png' | relative_url }}" alt="" />
   <div class="entry-body">
     <div class="entry-header">
       <span class="entry-title">Researcher · Hitachi</span>
