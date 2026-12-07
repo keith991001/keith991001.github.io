@@ -36,6 +36,17 @@ permalink: /experiences/
 <h2>Work</h2>
 
 <div class="entry">
+  <img class="entry-logo entry-logo--wordmark" src="{{ '/assets/images/logos/hitachi.png' | relative_url }}" alt="" />
+  <div class="entry-body">
+    <div class="entry-header">
+      <span class="entry-title">Researcher · Hitachi</span>
+      <span class="entry-date">Oct 2026 – Present</span>
+    </div>
+    <div class="entry-meta">Shanghai</div>
+  </div>
+</div>
+
+<div class="entry">
   <img class="entry-logo" src="{{ '/assets/images/logos/pepabo.png' | relative_url }}" alt="GMO Pepabo" />
   <div class="entry-body">
     <div class="entry-header">
