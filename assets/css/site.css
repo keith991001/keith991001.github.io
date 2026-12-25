@@ -302,6 +302,28 @@ a:hover { text-decoration-thickness: 2px; }
 .thought-image-placeholder {
   background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-200) 100%);
 }
+.study-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #203b60;
+  background-image: linear-gradient(#ffffff0c 1px, transparent 1px),
+                    linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+  color: #fff;
+  font: italic 4.2rem Georgia, serif;
+}
+.study-cover sup {
+  font-size: 0.46em;
+  transform: translateY(-0.65em);
+  color: #b6d8ff;
+}
+.thought-meta p {
+  margin-top: 0.65rem;
+  max-width: 39em;
+  color: var(--gray-700);
+}
 .thought-body {
   flex: 1;
   min-width: 0;

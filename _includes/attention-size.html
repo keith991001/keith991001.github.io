@@ -1,0 +1,42 @@
+<figure class="attention-size" id="attention-size">
+  <label>序列长度
+    <select aria-label="选择序列长度翻倍前后的对比">
+      <option value="4096">4K → 8K</option>
+      <option value="8192">8K → 16K</option>
+      <option value="16384">16K → 32K</option>
+      <option value="32768">32K → 64K</option>
+      <option value="65536">64K → 128K</option>
+    </select>
+  </label>
+  <div class="score-comparison" aria-live="polite">
+    <div>
+      <div class="score-square" aria-hidden="true"></div>
+      <span>4,096 × 4,096</span>
+      <strong>32 MiB</strong>
+    </div>
+    <div>
+      <div class="score-square doubled" aria-hidden="true"></div>
+      <span>8,192 × 8,192</span>
+      <strong>128 MiB</strong>
+    </div>
+  </div>
+  <figcaption>单个样本、单个头，完整存储 FP16 分数矩阵。每个小方块代表原来的一张表。</figcaption>
+</figure>
+<script>
+  (() => {
+    const chart = document.getElementById('attention-size');
+    const lengths = chart.querySelector('select');
+    const matrices = chart.querySelectorAll('.score-comparison > div');
+    function updateSizes() {
+      matrices.forEach((matrix, i) => {
+        const length = Number(lengths.value) * (i + 1);
+        const side = length.toLocaleString('en-US');
+        const mib = length * length * 2 / 1024 ** 2;
+        matrix.querySelector('span').textContent = side + ' × ' + side;
+        matrix.querySelector('strong').textContent = mib < 1024 ? mib + ' MiB' : mib / 1024 + ' GiB';
+      });
+    }
+    lengths.addEventListener('change', updateSizes);
+    updateSizes();
+  })();
+</script>
