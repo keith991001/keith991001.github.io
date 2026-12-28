@@ -25,6 +25,8 @@ permalink: /thoughts/
       <a class="thought-link" href="{{ post.url | relative_url }}">
         {% if post.cover %}
         <img class="thought-image" src="{{ post.cover | relative_url }}" alt="{{ post.title }}" />
+        {% elsif post.cover_mark %}
+        <div class="thought-image study-cover" aria-hidden="true">{{ post.cover_mark }}</div>
         {% else %}
         <div class="thought-image thought-image-placeholder"></div>
         {% endif %}
@@ -32,10 +34,14 @@ permalink: /thoughts/
           <h3 class="thought-title">{{ post.title }}</h3>
           <div class="thought-meta">
             <span>{{ post.date | date: "%-d %B %Y" }}</span>
+            {% if post.study_notes %}
+            <p lang="{{ post.lang }}">{{ post.description }}</p>
+            {% else %}
             <span class="thought-meta-sep">·</span>
             <span>{{ words }} words</span>
             <span class="thought-meta-sep">·</span>
             <span>{{ minutes }} min read</span>
+            {% endif %}
           </div>
         </div>
       </a>

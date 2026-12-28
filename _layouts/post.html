@@ -8,10 +8,12 @@ layout: default
     <header class="post-header">
       <h1 class="post-title">{{ page.title }}</h1>
       <p class="post-meta">
-        <span class="post-meta-published">{{ page.date | date: "%B %-d, %Y" }}</span>
+        {%- assign date_format = "%B %-d, %Y" -%}
+        {%- if page.study_notes %}{% assign date_format = "%Y-%m-%d" %}{% endif -%}
+        <span class="post-meta-published">{{ page.date | date: date_format }}</span>
         {%- if page.updated and page.updated != page.date -%}
         <span class="post-meta-sep">·</span>
-        <span class="post-meta-updated">更新于 {{ page.updated | date: "%B %-d, %Y" }}</span>
+        <span class="post-meta-updated">更新于 {{ page.updated | date: date_format }}</span>
         {%- endif -%}
       </p>
     </header>
@@ -250,11 +252,29 @@ layout: default
       if (activeLink) activeLink.classList.remove('active');
       if (a) {
         a.classList.add('active');
+        {% if page.study_notes %}
+        tocNav.querySelectorAll('li.expanded').forEach(item => {
+          if (!item.contains(a)) item.classList.remove('expanded');
+        });
+        {% endif %}
         expandAncestors(a);
         ensureLinkVisible(a);
       }
       activeLink = a;
     };
+    {% if page.study_notes %}
+    // A lesson can have long stretches without a heading. Keep its section
+    // selected when scrolling up or jumping directly to a section.
+    const updateSection = () => {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? headings[headings.length - 1] :
+        headings.findLast(heading => heading.getBoundingClientRect().top <= 120);
+      setActive(linkById.get((current || headings[0]).id));
+    };
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
+    updateSection();
+    {% else %}
     const observer = new IntersectionObserver((entries) => {
       const visible = entries
         .filter(e => e.isIntersecting)
@@ -264,6 +284,7 @@ layout: default
       }
     }, { rootMargin: '-90px 0px -75% 0px', threshold: 0 });
     headings.forEach(h => observer.observe(h));
+    {% endif %}
 
     // --- Mobile drawer ---
     if (toggle) toggle.hidden = false;
